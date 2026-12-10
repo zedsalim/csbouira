@@ -1,5 +1,9 @@
 import { CONFIG } from '../config.js';
-import { formatFileSize, readFileAsBase64 } from '../utils/helpers.js';
+import {
+  formatFileSize,
+  readFileAsBase64,
+  stripEmptyMarker,
+} from '../utils/helpers.js';
 import { setScannerCallback } from './scanner.js';
 import { openPdfViewer } from './pdfViewer.js';
 import { triggerCelebration } from './celebration.js';
@@ -30,6 +34,59 @@ export function initUpload() {
   const form = document.getElementById('uploadForm');
   const filesInput = document.getElementById('files');
   if (!form || !filesInput) return;
+
+  // Concours Doctorat (PhD) uses a University instead of a Semester.
+  const PHD_GRADE = 'Concours Doctorat';
+  const gradeSelect = document.getElementById('grade');
+  const semesterSelect = document.getElementById('semester');
+  const semesterFieldset = document.getElementById('semesterFieldset');
+  const universitySelect = document.getElementById('university');
+  const universityFieldset = document.getElementById('universityFieldset');
+  const moduleInput = document.getElementById('moduleName');
+  let universitiesLoaded = false;
+
+  async function loadUniversities() {
+    if (universitiesLoaded || !universitySelect) return;
+    universitiesLoaded = true;
+    try {
+      const res = await fetch(
+        `${CONFIG.api.base}?year=${encodeURIComponent(PHD_GRADE)}`,
+      );
+      const data = await res.json();
+      const names = Object.keys(data.subfolders || {})
+        .filter((name) => !name.startsWith('_'))
+        .map((name) => stripEmptyMarker(name))
+        .sort((a, b) => a.localeCompare(b));
+      universitySelect.innerHTML =
+        '<option value="">-- Select University --</option>';
+      for (const name of names) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        universitySelect.appendChild(option);
+      }
+    } catch {
+      universitiesLoaded = false; // allow a retry next time
+    }
+  }
+
+  function syncUploadMode() {
+    const isPhd = gradeSelect?.value === PHD_GRADE;
+    semesterFieldset?.classList.toggle('hidden', isPhd);
+    universityFieldset?.classList.toggle('hidden', !isPhd);
+    if (semesterSelect) semesterSelect.required = !isPhd;
+    if (universitySelect) universitySelect.required = isPhd;
+    if (moduleInput) {
+      moduleInput.placeholder = isPhd
+        ? 'e.g., Sujet / spécialité'
+        : 'e.g., Algorithmique et structure de données';
+    }
+    if (isPhd) loadUniversities();
+  }
+
+  gradeSelect?.addEventListener('change', syncUploadMode);
+  form.addEventListener('reset', () => setTimeout(syncUploadMode, 0));
+  syncUploadMode();
 
   filesInput.addEventListener('change', (e) => {
     const newFiles = Array.from(e.target.files);
@@ -152,7 +209,15 @@ async function handleUploadSubmit(e) {
   const fileType = document.getElementById('fileType').value;
   const moduleName = document.getElementById('moduleName').value.trim();
   const grade = document.getElementById('grade').value;
-  const semester = document.getElementById('semester').value;
+  const isPhd = grade === 'Concours Doctorat';
+  const university = isPhd
+    ? document.getElementById('university')?.value || ''
+    : '';
+  // PhD files are grouped by university, sent in the semester slot so the
+  // upload backend lays them out as Concours Doctorat/<University>/<Subject>.
+  const semester = isPhd
+    ? university
+    : document.getElementById('semester').value;
 
   const responseMsg = document.getElementById('uploadResponseMessage');
   const submitBtn = document.getElementById('uploadSubmitBtn');
@@ -236,6 +301,7 @@ async function handleUploadSubmit(e) {
         moduleName,
         grade,
         semester,
+        university,
         fileName: file.name,
         fileData: base64Data,
         mimeType: file.type,
@@ -282,6 +348,7 @@ async function handleUploadSubmit(e) {
           moduleName,
           grade,
           semester,
+          university,
           fileName: `${uploadedFiles.length} file(s) uploaded`,
           fileData: 'summary-email-trigger',
           mimeType: 'text/plain',

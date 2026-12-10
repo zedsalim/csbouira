@@ -1326,9 +1326,12 @@
                   <option value="Master 2 ISIL">Master 2 ISIL</option>
                   <option value="Master 2 IA">Master 2 IA</option>
                 </optgroup>
+                <optgroup label="Concours Doctorat">
+                  <option value="Concours Doctorat">Concours Doctorat (PhD)</option>
+                </optgroup>
               </select>
             </fieldset>
-            <fieldset class="fieldset">
+            <fieldset class="fieldset" id="semesterFieldset">
               <label class="fieldset-label">Semester *</label>
               <select
                 id="semester"
@@ -1338,6 +1341,12 @@
                 <option value="">-- Select Semester --</option>
                 <option value="S1">Semester 1 (S1)</option>
                 <option value="S2">Semester 2 (S2)</option>
+              </select>
+            </fieldset>
+            <fieldset class="fieldset hidden" id="universityFieldset">
+              <label class="fieldset-label">University *</label>
+              <select id="university" class="select w-full">
+                <option value="">-- Select University --</option>
               </select>
             </fieldset>
             <fieldset class="fieldset">
