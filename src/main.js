@@ -252,6 +252,8 @@ function renderContent(data) {
   }
 
   content.innerHTML = '';
+  let foldersSection = null;
+  let filesSection = null;
 
   if (hasFolders) {
     const section = document.createElement('div');
@@ -310,7 +312,7 @@ function renderContent(data) {
     }
 
     section.appendChild(list);
-    content.appendChild(section);
+    foldersSection = section;
   }
 
   if (hasFiles) {
@@ -387,8 +389,15 @@ function renderContent(data) {
     });
 
     section.appendChild(list);
-    content.appendChild(section);
+    filesSection = section;
   }
+
+  // Concours Doctorat lists its files above the per-university folders.
+  const ordered =
+    currentYear === 'Concours Doctorat'
+      ? [filesSection, foldersSection]
+      : [foldersSection, filesSection];
+  for (const section of ordered) if (section) content.appendChild(section);
 }
 
 function insertOnlineResources(year) {
