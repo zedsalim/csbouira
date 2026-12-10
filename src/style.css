@@ -775,6 +775,21 @@ h4 {
   transform: translateX(5px);
 }
 
+/* Concours Doctorat is a single card: keep the year-grid column width but centre it. */
+#doctorat-cards > .year-card {
+  flex: 0 0 100%;
+}
+@media (width >= 48rem) {
+  #doctorat-cards > .year-card {
+    flex-basis: calc(50% - 0.75rem);
+  }
+}
+@media (width >= 64rem) {
+  #doctorat-cards > .year-card {
+    flex-basis: calc(33.333% - 1rem);
+  }
+}
+
 /* The four contribute tiles. */
 .tile-icon {
   display: grid;
