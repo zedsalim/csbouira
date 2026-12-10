@@ -37,13 +37,29 @@ export function initUpload() {
 
   // Concours Doctorat (PhD) uses a University instead of a Semester.
   const PHD_GRADE = 'Concours Doctorat';
+  const OTHER_UNIVERSITY = '__other__';
   const gradeSelect = document.getElementById('grade');
   const semesterSelect = document.getElementById('semester');
   const semesterFieldset = document.getElementById('semesterFieldset');
   const universitySelect = document.getElementById('university');
   const universityFieldset = document.getElementById('universityFieldset');
+  const universityOtherInput = document.getElementById('universityOther');
   const moduleInput = document.getElementById('moduleName');
   let universitiesLoaded = false;
+
+  function addOtherUniversityOption() {
+    if (!universitySelect) return;
+    if (
+      [...universitySelect.options].some(
+        (option) => option.value === OTHER_UNIVERSITY,
+      )
+    )
+      return;
+    const option = document.createElement('option');
+    option.value = OTHER_UNIVERSITY;
+    option.textContent = 'Other (not listed)';
+    universitySelect.appendChild(option);
+  }
 
   async function loadUniversities() {
     if (universitiesLoaded || !universitySelect) return;
@@ -67,6 +83,8 @@ export function initUpload() {
       }
     } catch {
       universitiesLoaded = false; // allow a retry next time
+    } finally {
+      addOtherUniversityOption();
     }
   }
 
@@ -76,6 +94,12 @@ export function initUpload() {
     universityFieldset?.classList.toggle('hidden', !isPhd);
     if (semesterSelect) semesterSelect.required = !isPhd;
     if (universitySelect) universitySelect.required = isPhd;
+
+    const isOther = isPhd && universitySelect?.value === OTHER_UNIVERSITY;
+    if (universityOtherInput) {
+      universityOtherInput.classList.toggle('hidden', !isOther);
+      universityOtherInput.required = isOther;
+    }
     if (moduleInput) {
       moduleInput.placeholder = isPhd
         ? 'e.g., Sujet / spécialité'
@@ -85,6 +109,7 @@ export function initUpload() {
   }
 
   gradeSelect?.addEventListener('change', syncUploadMode);
+  universitySelect?.addEventListener('change', syncUploadMode);
   form.addEventListener('reset', () => setTimeout(syncUploadMode, 0));
   syncUploadMode();
 
@@ -210,8 +235,13 @@ async function handleUploadSubmit(e) {
   const moduleName = document.getElementById('moduleName').value.trim();
   const grade = document.getElementById('grade').value;
   const isPhd = grade === 'Concours Doctorat';
-  const university = isPhd
+  const universityChoice = isPhd
     ? document.getElementById('university')?.value || ''
+    : '';
+  const university = isPhd
+    ? universityChoice === '__other__'
+      ? document.getElementById('universityOther')?.value.trim() || ''
+      : universityChoice
     : '';
   // PhD files are grouped by university, sent in the semester slot so the
   // upload backend lays them out as Concours Doctorat/<University>/<Subject>.
