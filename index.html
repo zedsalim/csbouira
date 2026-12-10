@@ -1045,6 +1045,30 @@
     <!--  MODALS                                                               -->
     <!-- ══════════════════════════════════════════════════════════════════════ -->
 
+    <!-- Concours Doctorat Announcement (shown once, see main.js) -->
+    <dialog id="doctoratAnnouncementModal" class="modal p-4">
+      <div class="modal-box max-w-md text-center">
+        <i class="fas fa-user-doctor text-5xl text-primary"></i>
+        <h3 class="text-2xl font-bold mt-4">New: Concours Doctorat (PhD)</h3>
+        <p class="mt-3 text-base-content/70">
+          We added PhD entrance exam subjects (concours doctorat) from
+          universities across Algeria. Explore them from the Academic Years
+          section.
+        </p>
+        <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+          <button
+            id="doctoratAnnouncementExplore"
+            class="btn btn-primary rounded-full gap-2"
+          >
+            <i class="fas fa-graduation-cap"></i> Explore now
+          </button>
+          <button id="doctoratAnnouncementClose" class="btn btn-ghost rounded-full">
+            Close
+          </button>
+        </div>
+      </div>
+    </dialog>
+
     <!-- Android App Announcement (shown once, see main.js) -->
     <dialog id="appAnnouncementModal" class="modal p-4">
       <div class="modal-box max-w-md text-center">

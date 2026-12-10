@@ -706,6 +706,50 @@ document.addEventListener('click', (e) => {
     window.closeContributorsModal();
 });
 
+// ── One-time announcements ─────────────────────────────────────────────────
+const DOCTORAT_ANNOUNCED_KEY = 'csbouira_doctorat_announced';
+
+function wasAnnounced(key) {
+  try {
+    return localStorage.getItem(key) === '1';
+  } catch {
+    return true; // storage blocked: skip rather than nag on every visit
+  }
+}
+
+function markAnnounced(key) {
+  try {
+    localStorage.setItem(key, '1');
+  } catch {
+    /* ignore */
+  }
+}
+
+// Reuses the announcement modal pattern for the new Concours Doctorat section.
+// Shown once per browser; closing or exploring marks it seen.
+function showDoctoratAnnouncementOnce() {
+  const dialog = document.getElementById('doctoratAnnouncementModal');
+  if (!dialog || wasAnnounced(DOCTORAT_ANNOUNCED_KEY)) return;
+  dialog.addEventListener('close', () => {
+    markAnnounced(DOCTORAT_ANNOUNCED_KEY);
+  });
+  // Only the buttons close it; block Esc.
+  dialog.addEventListener('cancel', (e) => e.preventDefault());
+
+  document
+    .getElementById('doctoratAnnouncementClose')
+    ?.addEventListener('click', () => dialog.close());
+  document
+    .getElementById('doctoratAnnouncementExplore')
+    ?.addEventListener('click', () => {
+      trackEvent('doctorat_announcement_explore', { source: 'announcement' });
+      dialog.close();
+      openYear('Concours Doctorat');
+    });
+
+  setTimeout(() => dialog.showModal(), 1500);
+}
+
 // ── Android app announcement (one time per browser) ───────────────────────
 function showAppAnnouncementOnce() {
   const KEY = 'csbouira_android_app_announced';
@@ -751,7 +795,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   loadYears();
 
-  showAppAnnouncementOnce();
+  // Show one announcement per visit: the new Doctorat popup first, the Android
+  // one on a later visit (both remember being seen in localStorage).
+  if (wasAnnounced(DOCTORAT_ANNOUNCED_KEY)) {
+    showAppAnnouncementOnce();
+  } else {
+    showDoctoratAnnouncementOnce();
+  }
 
   // Footer year
   const yearEl = document.getElementById('currentYear');
