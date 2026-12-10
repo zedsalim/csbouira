@@ -189,6 +189,16 @@
                   >Master 2 IA</a
                 >
               </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    openYear('Concours Doctorat');
+                    return false;
+                  "
+                  >Concours Doctorat (PhD)</a
+                >
+              </li>
             </ul>
           </div>
 
@@ -360,6 +370,15 @@
                 "
                 class="block px-4 py-2"
                 >Master 2 IA</a
+              >
+              <a
+                href="#"
+                onclick="
+                  openYear('Concours Doctorat');
+                  return false;
+                "
+                class="block px-4 py-2"
+                >Concours Doctorat (PhD)</a
               >
             </div>
           </div>
@@ -553,6 +572,14 @@
           <div
             class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             id="master2-cards"
+          ></div>
+        </div>
+
+        <div class="mb-8">
+          <h3 class="subhead mb-4 text-primary">Concours Doctorat (PhD)</h3>
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            id="doctorat-cards"
           ></div>
         </div>
       </section>
@@ -1589,6 +1616,9 @@
                 <option value="Master 2 GSI">Master 2 GSI</option>
                 <option value="Master 2 ISIL">Master 2 ISIL</option>
                 <option value="Master 2 IA">Master 2 IA</option>
+              </optgroup>
+              <optgroup label="Concours Doctorat">
+                <option value="Concours Doctorat">Concours Doctorat (PhD)</option>
               </optgroup>
             </select>
             <select

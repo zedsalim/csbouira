@@ -33,6 +33,7 @@ const yearList = [
   ...CONFIG.years.licence,
   ...CONFIG.years.master1,
   ...CONFIG.years.master2,
+  ...CONFIG.years.doctorat,
 ];
 
 // ── Body scroll lock ───────────────────────────────────────────────────────
@@ -111,6 +112,11 @@ async function loadYears() {
     CONFIG.years.master2,
     'master2-cards',
     'fas fa-user-graduate',
+  );
+  renderYearCards(
+    CONFIG.years.doctorat,
+    'doctorat-cards',
+    'fas fa-user-doctor',
   );
   // Independent requests — fetch them in parallel.
   await Promise.all([loadAllFileCounts(), loadOnlineResources()]);

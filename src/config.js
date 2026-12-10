@@ -18,6 +18,7 @@ export const CONFIG = {
     licence: ['Licence 1', 'Licence 2', 'Licence 3 SI'],
     master1: ['Master 1 GSI', 'Master 1 ISIL', 'Master 1 IA'],
     master2: ['Master 2 GSI', 'Master 2 ISIL', 'Master 2 IA'],
+    doctorat: ['Concours Doctorat'],
   },
   dhikr: {
     list: [
