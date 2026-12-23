@@ -3,6 +3,18 @@ import preact from '@preact/preset-vite';
 import tailwindcss from '@tailwindcss/vite';
 import { createHtmlPlugin } from 'vite-plugin-html';
 
+// The host opens admin.html at /admin; `npm run dev` would show the home page there.
+const adminAddress = {
+  name: 'admin-address',
+  enforce: 'pre',
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      req.url = req.url.replace(/^\/admin\/?(?=\?|$)/, '/admin.html');
+      next();
+    });
+  },
+};
+
 export default defineConfig({
   resolve: {
     // daisyui's package "exports" map doesn't expose its CSS entry in a way
@@ -16,6 +28,7 @@ export default defineConfig({
     rollupOptions: { input: { index: 'index.html', admin: 'admin.html' } },
   },
   plugins: [
+    adminAddress,
     preact(),
     tailwindcss(),
     createHtmlPlugin({

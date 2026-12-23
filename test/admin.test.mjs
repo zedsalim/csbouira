@@ -392,6 +392,27 @@ describe('at the same time', { concurrency: 6 }, () => {
     assert.equal(await page.locator('li.panel').count(), 2);
   });
 
+  for (const [name, options] of Object.entries({
+    desktop,
+    phone,
+    small: { ...phone, viewport: { width: 320, height: 640 } },
+  }))
+    test(`the site has a button to the dashboard (${name})`, async () => {
+      const { page, site } = await start('super', undefined, options);
+      await page.goto(site + '/');
+      await page
+        .locator('[data-module="loader"]')
+        .waitFor({ state: 'hidden', timeout: 15000 });
+      await page.locator('#doctoratAnnouncementClose').click(); // shown on a first visit
+      const button = page.getByRole('link', { name: 'Team dashboard' });
+      const box = await button.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= options.viewport.width);
+      await shot(page, 'site-' + name);
+      await button.click();
+      await page.getByRole('link', { name: 'Files' }).waitFor();
+      assert.equal(new URL(page.url()).pathname, '/admin');
+    });
+
   test('a problem says so and can be tried again', async () => {
     const { page } = await start();
     await page.getByRole('link', { name: /Student uploads/ }).click();
