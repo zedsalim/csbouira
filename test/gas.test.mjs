@@ -69,6 +69,11 @@ test('who may do what', () => {
     'moderator',
     'manager',
   ]);
+  assert.deepEqual(allowed('seen', { id: 'none' }), [
+    'super',
+    'moderator',
+    'manager',
+  ]);
   assert.deepEqual(allowed('deleteMessage', { id: 'none' }), [
     'super',
     'moderator',
@@ -370,4 +375,27 @@ test('messages: read, reply once by email, delete', () => {
     boss('messages').messages.map((m) => m.name),
     ['Karim Essai'],
   );
+});
+
+test('messages: seen without a reply, and back, whatever was written first', () => {
+  const { g, boss } = start();
+  const [karim, lina] = boss('messages').messages;
+  boss('seen', { id: karim.id, seen: true });
+  boss('reply', { id: lina.id, reply: 'Hello' }); // its titles are still added
+  assert.deepEqual(
+    boss('messages').messages.map((m) => [m.seen, m.reply]),
+    [
+      ['Super user', ''],
+      ['', 'Hello'],
+    ],
+  );
+  const [head] = g.books.get(g.CONTACT_SHEET.id).getSheets()[0].rows;
+  assert.deepEqual(head.slice(4), [
+    'Reply',
+    'Replied by',
+    'Replied on',
+    'Seen by',
+  ]);
+  boss('seen', { id: karim.id, seen: false });
+  assert.equal(boss('messages').messages[0].seen, '');
 });

@@ -136,6 +136,8 @@ export const round = observable(0); // goes up after every change: whoever shows
 
 /** What the last change took off the lists: hidden at once, without waiting for Google to answer again. */
 export let gone = [];
+/** The same for one thing that changed: its id and new values. */
+export let changed = null;
 const TAKES_AWAY = [
   'trash',
   'move',
@@ -151,6 +153,7 @@ export async function change(action, body, message, options) {
     const result = await call(action, body);
     forgetFolders();
     gone = TAKES_AWAY.includes(action) ? body.ids || [body.id] : [];
+    changed = result.changed;
     round.set(round.get() + 1);
     if (message) notify(message, options);
     return result;

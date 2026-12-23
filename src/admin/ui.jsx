@@ -3,6 +3,7 @@ import {
   busy,
   call,
   change,
+  changed,
   gone,
   known,
   loadTree,
@@ -183,13 +184,17 @@ export function Confirm() {
   );
 }
 
-const without = (data, ids) => {
-  if (!data || !ids.length) return data;
-  if (Array.isArray(data)) return data.filter((x) => !ids.includes(x.id));
+/** What is on screen, with the last change already made to it. */
+const updated = (data) => {
+  if (!data || !(gone.length || changed)) return data;
+  if (Array.isArray(data))
+    return data
+      .filter((x) => !gone.includes(x.id))
+      .map((x) => (x.id && x.id === changed?.id ? { ...x, ...changed } : x));
   return Object.fromEntries(
     Object.entries(data).map(([k, v]) => [
       k,
-      Array.isArray(v) && k !== 'path' ? without(v, ids) : v,
+      Array.isArray(v) && k !== 'path' ? updated(v) : v,
     ]),
   );
 };
@@ -201,7 +206,7 @@ export function useData(load, deps = []) {
   const changes = use(round);
   useEffect(() => {
     let live = true;
-    setState((s) => ({ data: without(s.data, gone), loading: true }));
+    setState((s) => ({ data: updated(s.data), loading: true }));
     load().then(
       (data) => live && setState({ data }),
       (err) => live && setState((s) => ({ data: s.data, error: err.message })),

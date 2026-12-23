@@ -236,6 +236,14 @@ describe('at the same time', { concurrency: 6 }, () => {
     assert.equal(await page.getByRole('link', { name: 'Members' }).count(), 0);
     await page.getByRole('link', { name: /Messages 2/ }).click();
     const card = page.locator('.panel', { hasText: 'Lina Test' });
+    const other = page.locator('.panel', { hasText: 'Karim' });
+    await other.getByRole('button', { name: 'Seen' }).click();
+    await other.getByText('Seen by Sara').waitFor();
+    await page.getByRole('link', { name: /Messages 1/ }).waitFor();
+    assert.match(await page.locator('.panel').first().innerText(), /Lina/); // new ones first
+    await shot(page, 'seen');
+    await other.getByRole('button', { name: 'Mark as new' }).click();
+    await page.getByRole('link', { name: /Messages 2/ }).waitFor();
     await card.getByText('<b>ASD 2</b>').waitFor();
     await card.getByRole('button', { name: 'Reply' }).click();
     await page.getByLabel('Your reply').fill('Yes, it is in S2.');

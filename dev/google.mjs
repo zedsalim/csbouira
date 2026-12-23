@@ -132,6 +132,12 @@ export function createGoogle() {
           throw new Error('Those columns are out of bounds.');
         const range = {
           setNumberFormat: () => range,
+          getValues: () => [
+            Array.from(
+              { length: count },
+              (_, i) => rows[row - 1][column - 1 + i] ?? '',
+            ),
+          ],
           setValues: ([values]) => {
             values.forEach((v, i) => {
               rows[row - 1][column - 1 + i] = cell(v);

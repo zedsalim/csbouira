@@ -6,7 +6,7 @@ import logo from '../../images/csb-nav-logo.png';
 import { CONFIG } from '../config.js';
 import { ask, busy, call, round, session } from './api.js';
 import { Files } from './files.jsx';
-import { Messages } from './messages.jsx';
+import { isNew, Messages } from './messages.jsx';
 import { Activity, ROLES, Team } from './team.jsx';
 import { Confirm, Icon, Spinner, Toast, use, useData } from './ui.jsx';
 import { Uploads } from './uploads.jsx';
@@ -121,14 +121,7 @@ function Dashboard() {
     ['files', 'Files', 'folder'],
     ['uploads', 'Student uploads', 'inbox', uploads?.waiting.length],
     ...(office
-      ? [
-          [
-            'messages',
-            'Messages',
-            'envelope',
-            messages?.filter((m) => !m.reply).length,
-          ],
-        ]
+      ? [['messages', 'Messages', 'envelope', messages?.filter(isNew).length]]
       : []),
     ...(boss
       ? [

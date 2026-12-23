@@ -11,6 +11,9 @@ import {
   when,
 } from './ui.jsx';
 
+/** Neither answered nor marked as seen. */
+export const isNew = (m) => !m.reply && !m.seen;
+
 export function Messages({ data, error, retry }) {
   const [replying, setReplying] = useState(null);
   if (!data)
@@ -21,10 +24,7 @@ export function Messages({ data, error, retry }) {
         Messages from the contact form appear here.
       </Empty>
     );
-  const list = [
-    ...data.filter((m) => !m.reply),
-    ...data.filter((m) => m.reply),
-  ];
+  const list = [...data.filter(isNew), ...data.filter((m) => !isNew(m))];
   const remove = async (m) =>
     (await ask(
       'Delete this message?',
@@ -36,7 +36,7 @@ export function Messages({ data, error, retry }) {
       {error && <Problem retry={retry}>{error}</Problem>}
       <ul class="grid gap-3">
         {list.map((m) => (
-          <li key={m.id} class="panel">
+          <li key={m.id} class={`panel ${isNew(m) ? '' : 'is-done'}`}>
             <div>
               <h2 class="font-semibold" dir="auto">
                 {m.name || m.email}
@@ -78,6 +78,23 @@ export function Messages({ data, error, retry }) {
               >
                 Delete
               </Action>
+              {!m.reply && (
+                <Action
+                  class="btn-sm"
+                  icon={m.seen ? 'rotate-left' : 'check-double'}
+                  action="seen"
+                  about={{ id: m.id }}
+                  onClick={() => change('seen', { id: m.id, seen: !m.seen })}
+                >
+                  {m.seen ? 'Mark as new' : 'Seen'}
+                </Action>
+              )}
+              {m.seen && !m.reply && (
+                <span class="self-center text-sm text-base-content/60">
+                  <Icon name="check-double" class="me-1.5 text-success" />
+                  Seen by {m.seen}
+                </span>
+              )}
             </div>
           </li>
         ))}

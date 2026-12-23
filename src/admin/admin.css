@@ -16,6 +16,9 @@ body {
     @apply flex flex-col gap-3 rounded-2xl border border-base-content/10 bg-base-100 p-4;
   }
 }
+.panel.is-done {
+  @apply opacity-75;
+}
 .panel.is-selected {
   @apply border-primary bg-primary/5;
 }
