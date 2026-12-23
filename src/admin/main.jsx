@@ -137,8 +137,19 @@ function Dashboard() {
     <>
       <header class="app-nav sticky top-0 z-30">
         <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2">
-          <a href="/" title="Open the site">
-            <img src={logo} alt="CS Bouira" class="h-9 w-auto" />
+          <a
+            href="#files"
+            class="flex shrink-0 items-center gap-2"
+            title="Dashboard home"
+          >
+            <img
+              src={logo}
+              alt="CS Bouira"
+              class="h-9 w-auto object-cover object-left max-sm:w-8"
+            />
+            <span class="rounded-md bg-primary/15 px-2 py-0.5 text-xs font-bold text-primary max-sm:hidden">
+              Dashboard
+            </span>
           </a>
           <div class="ms-2 min-w-0 flex-1 leading-tight">
             <b class="block truncate text-sm" dir="auto">
@@ -148,6 +159,16 @@ function Dashboard() {
               <small class="text-base-content/60">{ROLES[me.role][0]}</small>
             )}
           </div>
+          <a
+            class="btn btn-sm max-sm:btn-ghost max-sm:btn-square"
+            href="/"
+            target="_blank"
+            rel="noopener"
+            title="Open the site"
+          >
+            <Icon name="globe" />
+            <span class="max-sm:sr-only">View site</span>
+          </a>
           <Theme />
           <button
             class="btn btn-ghost btn-sm btn-square"

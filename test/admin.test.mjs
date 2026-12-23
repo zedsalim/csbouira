@@ -135,6 +135,13 @@ describe('at the same time', { concurrency: 6 }, () => {
     await dialog.getByRole('button', { name: 'Move to “Cours”' }).click();
     await page.getByText('Moved to “Cours”').waitFor();
     await page.getByText('This folder is empty').waitFor();
+    await page.getByTitle('Dashboard home').click(); // the logo stays in the dashboard
+    await row(page, 'Concours Doctorat').waitFor();
+    assert.equal(
+      await page.getByRole('link', { name: 'View site' }).getAttribute('href'),
+      '/',
+    );
+    await page.goBack();
     await page.goBack();
     await row(page, '2. Analyse 1').waitFor();
     await openPath(page, '2. Analyse 1', 'Cours');
