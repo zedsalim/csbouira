@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import preact from '@preact/preset-vite';
 import tailwindcss from '@tailwindcss/vite';
 import { createHtmlPlugin } from 'vite-plugin-html';
 
@@ -10,7 +11,12 @@ export default defineConfig({
       daisyui: 'daisyui/index.js',
     },
   },
+  build: {
+    // The site, and the team's dashboard at /admin.
+    rollupOptions: { input: { index: 'index.html', admin: 'admin.html' } },
+  },
   plugins: [
+    preact(),
     tailwindcss(),
     createHtmlPlugin({
       minify: {

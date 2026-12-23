@@ -1,0 +1,146 @@
+@reference '../style.css';
+
+body {
+  min-height: 100dvh;
+}
+.is-danger {
+  @apply border-error/40 bg-error/10 text-error hover:bg-error/20;
+}
+.checkbox:not(:checked) {
+  @apply border-base-content/40;
+}
+
+/* In a layer, so the classes on an element can adjust it. */
+@layer components {
+  .panel {
+    @apply flex flex-col gap-3 rounded-2xl border border-base-content/10 bg-base-100 p-4;
+  }
+}
+.panel.is-selected {
+  @apply border-primary bg-primary/5;
+}
+.toolbar {
+  @apply my-3 flex flex-wrap items-center gap-2;
+}
+.toolbar.is-selecting {
+  @apply sticky top-28 z-20 rounded-xl border border-primary/40 bg-base-200 p-2 px-3 shadow-lg;
+}
+
+.rows {
+  @apply overflow-hidden rounded-2xl border border-base-content/10 bg-base-100;
+}
+.rows.overflow-y-auto {
+  overflow-y: auto;
+}
+.rows > li {
+  @apply flex items-center border-b border-base-content/10 last:border-0;
+}
+.rows > li.is-selected {
+  @apply bg-primary/10;
+}
+.row-check {
+  @apply flex cursor-pointer py-4 ps-4;
+}
+.row-main {
+  @apply flex min-w-0 flex-1 cursor-pointer items-center gap-3 px-4 py-3 text-start hover:bg-base-content/5;
+}
+.row-text {
+  @apply min-w-0 flex-1;
+}
+.row-text b {
+  @apply block font-medium break-words;
+}
+.row-text small {
+  @apply block break-words text-base-content/60;
+}
+.row-actions {
+  @apply flex shrink-0 pe-2;
+}
+
+.path {
+  @apply flex flex-wrap items-center gap-y-1 py-1;
+}
+.path > span {
+  @apply flex items-center;
+}
+.path i {
+  @apply mx-2 text-[0.6rem] text-base-content/40;
+}
+.path button {
+  @apply cursor-pointer text-start text-base-content/60 hover:text-primary hover:underline;
+}
+.path [aria-current] {
+  @apply font-semibold text-base-content;
+}
+
+.suggestion,
+.choice {
+  @apply flex w-full cursor-pointer items-start gap-3 rounded-xl border border-base-content/15 px-3 py-2.5 text-start text-sm hover:border-primary;
+}
+.suggestion {
+  @apply items-center;
+}
+.suggestion.is-on,
+.choice.is-on,
+.chip.is-on {
+  @apply border-primary bg-primary/10;
+}
+.suggestion i {
+  @apply text-primary;
+}
+.choice small {
+  @apply block text-base-content/60;
+}
+.chip {
+  @apply flex cursor-pointer items-center gap-2 rounded-full border border-base-content/15 px-3 py-1.5 text-sm;
+}
+.destination {
+  @apply mt-4 rounded-xl bg-primary/10 px-4 py-3 text-sm;
+}
+.destination b {
+  @apply block break-words;
+}
+
+.tabs-line {
+  scrollbar-width: none;
+}
+.tabs-line a {
+  @apply flex items-center gap-2 border-b-2 border-transparent px-3 py-2.5 text-sm whitespace-nowrap text-base-content/60 hover:text-base-content;
+}
+.tabs-line [aria-current] {
+  @apply border-primary font-semibold text-primary;
+}
+
+.toast-box {
+  position: fixed;
+  inset: auto 0 1.25rem;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.preview {
+  @apply m-0 h-dvh max-h-none w-full max-w-none flex-col bg-base-200 p-0 text-base-content;
+}
+.preview[open] {
+  display: flex;
+}
+.preview > header {
+  @apply flex items-center gap-2 border-b border-base-content/10 bg-base-100 p-2;
+}
+.preview h2 {
+  @apply min-w-0 flex-1 truncate text-center font-semibold;
+}
+.preview-body {
+  @apply relative flex min-h-0 flex-1 items-center justify-center;
+}
+.preview iframe {
+  @apply relative h-full w-full border-0;
+}
+.preview > footer {
+  @apply flex justify-center gap-3 border-t border-base-content/10 bg-base-100 p-3;
+}

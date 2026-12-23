@@ -8,20 +8,25 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "admin": "VITE_ADMIN_API=/gas vite build --logLevel error --outDir node_modules/.admin-test --emptyOutDir && node dev/server.mjs",
+    "test": "VITE_ADMIN_API=/gas vite build --logLevel error --outDir node_modules/.admin-test --emptyOutDir && node --test --test-timeout=60000 test/*.test.mjs"
   },
   "dependencies": {
     "canvas-confetti": "^1",
     "daisyui": "^5",
     "jspdf": "^4.2.1",
     "lucide": "latest",
-    "pdfjs-dist": "^6.2.108"
+    "pdfjs-dist": "^6.2.108",
+    "preact": "^10.29.8"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@preact/preset-vite": "^2.10.6",
     "@tailwindcss/vite": "^4",
     "eslint": "^10.5.0",
     "globals": "^17.6.0",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.8.4",
     "tailwindcss": "^4",
     "vite": "^8",

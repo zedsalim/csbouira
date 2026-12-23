@@ -13,6 +13,10 @@ export const CONFIG = {
       'https://script.google.com/macros/s/AKfycbxMikLNPWYBEWjYJ7FSLJAHV_dZ_5E6aSGarqtm7kubMsjzXFHXnW4s-eEM2RtFOaF3/exec',
     contact:
       'https://script.google.com/macros/s/AKfycbzmfa0TDm_Ec9CtZSpSvIv7knXucmv_67xyh6APXDnsdMnb-0NukESFq58ZbVlm0GqEcg/exec',
+    // The dashboard's own script (gas/README.md). VITE_ADMIN_API keeps the tests on a pretend Google.
+    admin:
+      import.meta.env?.VITE_ADMIN_API ||
+      'https://script.google.com/macros/s/AKfycbx-zNCxzt7V8Gd5irFYl1z6a5C5IvhZZDQitSIaAxqcNdw7Vi6lxpH1EaYZKDh8vZw30w/exec',
   },
   years: {
     licence: ['Licence 1', 'Licence 2', 'Licence 3 SI'],

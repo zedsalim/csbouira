@@ -3,3 +3,6 @@ dist/
 
 # dependencies
 node_modules/
+
+# The dashboard's Google script, kept on this computer only
+gas/
