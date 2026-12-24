@@ -15,6 +15,7 @@ import { initTheme } from './modules/theme.js';
 import { initMoadaly } from './modules/moadaly.js';
 import { CONFIG } from './config.js';
 import {
+  escapeHtml,
   getFileIconClass,
   isFolderEmpty,
   lockBodyScroll,
@@ -291,7 +292,7 @@ function renderContent(data) {
       item.innerHTML = `
         <div class="flex items-center gap-3 flex-1 min-w-0">
           <i class="row-icon fas fa-folder text-yellow-500"></i>
-          <span class="truncate">${label}</span>
+          <span class="truncate">${escapeHtml(label)}</span>
           ${isEmpty ? '<span class="pill pill-neutral">empty</span>' : ''}
         </div>
       `;
@@ -344,7 +345,7 @@ function renderContent(data) {
 
       const left = document.createElement('div');
       left.className = 'flex items-center gap-3 flex-1 min-w-0';
-      left.innerHTML = `<i class="row-icon ${icon}"></i><span class="truncate">${file.name}</span>`;
+      left.innerHTML = `<i class="row-icon ${icon}"></i><span class="truncate">${escapeHtml(file.name)}</span>`;
       left.addEventListener('click', () => openFile(file, index));
       item.appendChild(left);
 
@@ -429,7 +430,7 @@ function insertOnlineResources(year) {
     title.className = 'collapse-title font-semibold flex items-center gap-2';
     title.innerHTML = `
       <i class="fas fa-book-open text-primary flex-shrink-0"></i>
-      <span class="flex-1">${subject}</span>
+      <span class="flex-1">${escapeHtml(subject)}</span>
     `;
     item.appendChild(title);
 
@@ -454,10 +455,10 @@ function insertOnlineResources(year) {
       };
       const icon = typeIconMap[res.type] || 'fas fa-link text-primary';
       const langBadge = res.language
-        ? `<span class="badge badge-sm ${langColorMap[res.language] || 'badge-ghost'}">${res.language}</span>`
+        ? `<span class="badge badge-sm ${langColorMap[res.language] || 'badge-ghost'}">${escapeHtml(res.language)}</span>`
         : '';
       const typeBadge = res.type
-        ? `<span class="badge badge-sm badge-ghost">${res.type}</span>`
+        ? `<span class="badge badge-sm badge-ghost">${escapeHtml(res.type)}</span>`
         : '';
 
       const row = document.createElement('a');
@@ -467,7 +468,7 @@ function insertOnlineResources(year) {
       row.className = 'surface-row group';
       row.innerHTML = `
         <i class="row-icon ${icon} text-lg"></i>
-        <span class="flex-1 font-medium text-sm truncate">${res.name}</span>
+        <span class="flex-1 font-medium text-sm truncate">${escapeHtml(res.name)}</span>
         <div class="flex items-center gap-1 flex-shrink-0">${typeBadge}${langBadge}</div>
         <i class="fas fa-external-link-alt flex-shrink-0 text-xs opacity-50 group-hover:opacity-100"></i>
       `;

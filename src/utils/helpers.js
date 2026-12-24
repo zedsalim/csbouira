@@ -1,3 +1,14 @@
+/** For names shown inside HTML: students choose the names of the files they send. */
+export function escapeHtml(text) {
+  return String(text ?? '').replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ],
+  );
+}
+
 export function debounce(fn, delay = 300) {
   let timer;
   function debounced(...args) {

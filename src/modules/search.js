@@ -1,5 +1,6 @@
 import { CONFIG } from '../config.js';
 import {
+  escapeHtml,
   debounce,
   getFileIconClass,
   isFolderEmpty,
@@ -294,17 +295,20 @@ function getSearchFilters() {
 }
 
 function highlightMatch(text, query) {
-  if (!query?.trim()) return text;
-  const tokens = tokenizeQuery(query);
-  let result = text;
-  for (const token of tokens) {
-    const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    result = result.replace(
-      new RegExp(`(${escaped})`, 'gi'),
-      '<mark class="bg-primary/20 text-primary rounded px-0.5 font-semibold">$1</mark>',
-    );
-  }
-  return result;
+  const tokens = tokenizeQuery(query || '')
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length)
+    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!tokens.length) return escapeHtml(text);
+  // Splitting on a group keeps the matches, at the odd places.
+  return text
+    .split(new RegExp(`(${tokens.join('|')})`, 'gi'))
+    .map((part, i) =>
+      i % 2
+        ? `<mark class="bg-primary/20 text-primary rounded px-0.5 font-semibold">${escapeHtml(part)}</mark>`
+        : escapeHtml(part),
+    )
+    .join('');
 }
 
 function triggerSearch() {
@@ -363,7 +367,7 @@ function triggerSearch() {
     const highlightedName = highlightMatch(item.name, query);
     const breadcrumb = [item.year, ...item.path].join(' › ');
     const moduleBadge = item.module
-      ? `<span class="count-chip mt-1">${item.module}</span>`
+      ? `<span class="count-chip mt-1">${escapeHtml(item.module)}</span>`
       : '';
 
     if (item.type === 'file' && tplFile) {

@@ -1,5 +1,6 @@
 import { CONFIG } from '../config.js';
 import {
+  escapeHtml,
   formatFileSize,
   readFileAsBase64,
   stripEmptyMarker,
@@ -202,7 +203,7 @@ function renderFilesList() {
     const row = document.createElement('div');
     row.className = 'file-chip';
     row.innerHTML = `
-      <span class="flex-1 truncate" title="${file.name}">${file.name}</span>
+      <span class="flex-1 truncate" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</span>
       <span class="text-xs text-base-content/55 mx-1 tabular-nums">${formatFileSize(file.size)}</span>
     `;
     const previewBtn = document.createElement('button');
@@ -299,7 +300,7 @@ async function handleUploadSubmit(e) {
     item.id = `progress-${i}`;
     item.className = 'progress-row';
     item.innerHTML = `
-      <div class="text-sm font-medium mb-2 truncate" title="${file.name}">${file.name}</div>
+      <div class="text-sm font-medium mb-2 truncate" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
       <progress id="progress-bar-${i}" class="progress progress-primary w-full" value="0" max="100"></progress>
       <div class="text-xs mt-1 text-base-content/60" id="status-${i}">Waiting...</div>
     `;

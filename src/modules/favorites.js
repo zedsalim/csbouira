@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { getFileIconClass } from '../utils/helpers.js';
+import { escapeHtml, getFileIconClass } from '../utils/helpers.js';
 
 const STORAGE_KEY = CONFIG.favorites.storageKey;
 
@@ -111,7 +111,7 @@ export function renderFavoritesSection() {
 
     const yearTitle = document.createElement('h3');
     yearTitle.className = 'subhead subhead-row';
-    yearTitle.innerHTML = `<i class="fas fa-graduation-cap"></i> ${year}`;
+    yearTitle.innerHTML = `<i class="fas fa-graduation-cap"></i> ${escapeHtml(year)}`;
     yearSection.appendChild(yearTitle);
 
     const grid = document.createElement('div');
@@ -133,10 +133,10 @@ export function renderFavoritesSection() {
       topRow.innerHTML = `
         <i class="${icon} text-xl mt-0.5 flex-shrink-0"></i>
         <div class="flex-1 min-w-0">
-          <p class="font-medium text-sm truncate" title="${fav.name}">${fav.name}</p>
+          <p class="font-medium text-sm truncate" title="${escapeHtml(fav.name)}">${escapeHtml(fav.name)}</p>
           <p class="text-xs mt-1 text-base-content/60">
             ${fav.type === 'folder' ? 'Folder' : 'File'}
-            ${fav.folderPath && fav.folderPath.length > 1 ? ' · ' + fav.folderPath.slice(1).join(' / ') : ''}
+            ${fav.folderPath && fav.folderPath.length > 1 ? ' · ' + escapeHtml(fav.folderPath.slice(1).join(' / ')) : ''}
           </p>
         </div>
       `;
