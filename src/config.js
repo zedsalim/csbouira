@@ -9,6 +9,7 @@ export const CONFIG = {
   api: {
     base: 'https://api.csbouira.xyz/api/drive',
     search: 'https://api.csbouira.xyz/api/drive',
+    file: 'https://api.csbouira.xyz/api/file',
     upload:
       'https://script.google.com/macros/s/AKfycbxMikLNPWYBEWjYJ7FSLJAHV_dZ_5E6aSGarqtm7kubMsjzXFHXnW4s-eEM2RtFOaF3/exec',
     contact:

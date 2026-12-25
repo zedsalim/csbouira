@@ -3,6 +3,7 @@ import { initSearch, openSearchModal } from './modules/search.js';
 import { initUpload } from './modules/upload.js';
 import { initScanner } from './modules/scanner.js';
 import { initPdfViewer } from './modules/pdfViewer.js';
+import { clearViewer, showFile } from './modules/fileViewer.js';
 import {
   initFavorites,
   toggleFavorite,
@@ -491,7 +492,7 @@ function openFile(file, index) {
     const titleEl = document.getElementById('modalTitle');
     titleEl.textContent = file.name;
     titleEl.title = file.name;
-    document.getElementById('fileViewer').src = file.previewLink;
+    showFile(file);
     document.getElementById('fileModal')?.showModal();
     lockBody();
     updateNavButtons();
@@ -667,7 +668,7 @@ window._openSearchFile = (fileData) => {
     const titleEl = document.getElementById('modalTitle');
     titleEl.textContent = fileData.name;
     titleEl.title = fileData.name;
-    document.getElementById('fileViewer').src = fileData.previewLink;
+    showFile(fileData);
     document.getElementById('fileModal')?.showModal();
     lockBody();
   } else if (fileData.link) {
@@ -693,6 +694,11 @@ window._openFavoriteFolder = async (fav) => {
   await loadContent(currentYear, currentPath.join('>subfolders>'));
 };
 window._downloadFile = downloadFile;
+
+document.getElementById('fileModal')?.addEventListener('close', (e) => {
+  // The event comes a little late: another file may already be open.
+  if (!e.target.open) clearViewer();
+});
 
 // Close modals via native dialog backdrop click
 document.addEventListener('click', (e) => {

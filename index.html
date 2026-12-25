@@ -1144,8 +1144,13 @@
           <iframe
             id="fileViewer"
             class="w-full h-full border-0"
-            frameborder="0"
           ></iframe>
+          <div
+            id="fileViewerLoading"
+            class="hidden absolute inset-0 grid place-items-center"
+          >
+            <span class="loading loading-spinner loading-lg text-primary"></span>
+          </div>
           <button
             id="prevFileBtn"
             class="hidden absolute left-2 top-1/2 -translate-y-1/2 btn btn-circle btn-sm bg-black/40 text-white hover:bg-black/70 border-0 z-10"

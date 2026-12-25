@@ -17,6 +17,7 @@
     "daisyui": "^5",
     "jspdf": "^4.2.1",
     "lucide": "latest",
+    "marked": "^18.4.4",
     "pdfjs-dist": "^6.2.108",
     "preact": "^10.29.8"
   },
